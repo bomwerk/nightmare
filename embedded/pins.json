@@ -1,0 +1,26 @@
+[
+  {
+    "id": "esp-idf",
+    "repository": "https://github.com/ludodefgh/esp32-blemesh2mqtt",
+    "commit": "f6767c49b866249e3328e03b87ede984ccefadc6",
+    "license": "MIT"
+  },
+  {
+    "id": "zephyr",
+    "repository": "https://github.com/LibreSolar/bms-firmware",
+    "commit": "beba3d32eaa007a2e5165d5ae236133312946208",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "platformio",
+    "repository": "https://github.com/jmdmahdi/ESP32-USB-TO-BLE",
+    "commit": "e82e7bb3fef99acfb577326ae3bc5d33a1f7fc58",
+    "license": "MIT"
+  },
+  {
+    "id": "arduino",
+    "repository": "https://github.com/thelastoutpostworkshop/gpio_viewer",
+    "commit": "4f5a1ba611879c07539d74454e674b08e6163046",
+    "license": "MIT"
+  }
+]

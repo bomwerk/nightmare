@@ -31,6 +31,7 @@ while IFS= read -r submodule_path; do
   submodule_count=$((submodule_count + 1))
 done < <(git ls-files --stage | awk '$1 == "160000" { print $4 }')
 
+# embedded/ is a separate corpus with its own answer key, so it is left out as well.
 # Generated outputs are ABOUT the corpus, not part of it, so no leg may scan them.
 # Keep this list identical to K_GENERATED_OUTPUT_PATHS in tools/compare_tools.py.
 #
@@ -43,7 +44,7 @@ done < <(git ls-files --stage | awk '$1 == "160000" { print $4 }')
 # rival's row. Results must not depend on results.
 is_generated_output() {
   case "$1" in
-    results/*|docs/RESULTS.md) return 0 ;;
+    results/*|docs/RESULTS.md|embedded/*) return 0 ;;
     *) return 1 ;;
   esac
 }
@@ -60,4 +61,4 @@ while IFS= read -r -d '' file_path; do
   file_count=$((file_count + 1))
 done < <(git ls-files --cached --others --exclude-standard -z)
 
-echo "export_tree: ${file_count} file(s), ${submodule_count} uninitialized submodule(s), ${excluded_count} generated output(s) excluded -> ${destination}"
+echo "export_tree: ${file_count} file(s), ${submodule_count} uninitialized submodule(s), ${excluded_count} file(s) outside the corpus excluded -> ${destination}"
