@@ -68,7 +68,8 @@ K_TRIM_VERDICT_LINE = re.compile(r"^  - (\S+)\s+(used|UNUSED)\s+(\S+)(.*)$")
 # docs/RESULTS.md moves HEAD, so the very next --check sees a different commit line
 # and reports drift forever - the chicken-and-egg of a file that records the commit
 # it is itself part of.
-K_GENERATED_OUTPUT_PATHS = ("docs/RESULTS.md", "results", "README.md")
+# embedded/ is a separate corpus, so a change there does not move this one.
+K_GENERATED_OUTPUT_PATHS = ("docs/RESULTS.md", "results", "README.md", "embedded")
 
 
 def fail(message):
